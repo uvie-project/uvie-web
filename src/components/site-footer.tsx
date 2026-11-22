@@ -4,7 +4,11 @@ import { LINKS } from "@/lib/site";
 
 export function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
-    <footer className="border-t border-border bg-muted/40">
+    <footer className="relative border-t border-border bg-muted/40">
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+      />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="max-w-sm">

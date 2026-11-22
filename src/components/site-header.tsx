@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { MobileMenu, ScrollProgress } from "@/components/motion";
 import type { Dictionary } from "@/lib/i18n";
 import { href, LINKS } from "@/lib/site";
 
@@ -25,9 +26,9 @@ export function SiteHeader({ dict, langSwitchHref, langSwitchTo }: HeaderProps) 
   }, []);
 
   const navItems = [
+    { label: dict.nav.platforms, href: href("/#platforms") },
     { label: dict.nav.features, href: href("/#features") },
     { label: dict.nav.performance, href: href("/#performance") },
-    { label: dict.nav.download, href: href("/#download") },
   ];
 
   return (
@@ -54,7 +55,7 @@ export function SiteHeader({ dict, langSwitchHref, langSwitchTo }: HeaderProps) 
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {item.label}
             </a>
@@ -65,7 +66,7 @@ export function SiteHeader({ dict, langSwitchHref, langSwitchTo }: HeaderProps) 
           <a
             href={langSwitchHref}
             lang={langSwitchHref === href("/en/") ? "en" : "vi"}
-            className="rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground ring-1 ring-border transition-colors hover:bg-muted hover:text-foreground"
+            className="rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground ring-1 ring-border transition-colors duration-200 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             aria-label={`Switch to ${langSwitchTo}`}
           >
             {langSwitchTo}
@@ -75,21 +76,19 @@ export function SiteHeader({ dict, langSwitchHref, langSwitchTo }: HeaderProps) 
             href={LINKS.githubOrg}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:inline-flex"
           >
             {dict.nav.github}
           </a>
           <a
-            href={LINKS.releases}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 active:translate-y-px"
+            href={href("/#download")}
+            className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring active:translate-y-px"
           >
             {dict.nav.download}
           </a>
           <button
             type="button"
-            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted md:hidden"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring md:hidden"
             aria-expanded={open}
             aria-label="Menu"
             onClick={() => setOpen((v) => !v)}
@@ -99,28 +98,35 @@ export function SiteHeader({ dict, langSwitchHref, langSwitchTo }: HeaderProps) 
         </div>
       </div>
 
-      {open && (
-        <nav className="border-t border-border bg-background px-4 py-3 md:hidden" aria-label="Mobile">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
-            >
-              {item.label}
-            </a>
-          ))}
+      <MobileMenu open={open}>
+        {navItems.map((item) => (
           <a
-            href={LINKS.githubOrg}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+            key={item.href}
+            href={item.href}
+            onClick={() => setOpen(false)}
+            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
           >
-            {dict.nav.github}
+            {item.label}
           </a>
-        </nav>
-      )}
+        ))}
+        <a
+          href={href("/#download")}
+          onClick={() => setOpen(false)}
+          className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
+        >
+          {dict.nav.download}
+        </a>
+        <a
+          href={LINKS.githubOrg}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
+        >
+          {dict.nav.github}
+        </a>
+      </MobileMenu>
+
+      <ScrollProgress className="absolute inset-x-0 bottom-0" />
     </header>
   );
 }

@@ -11,109 +11,259 @@ const vi = {
   meta: {
     title: "UVie - Bộ gõ tiếng Việt nhanh, nhẹ và chuẩn cho mọi hệ điều hành",
     description:
-      "Bộ gõ tiếng Việt mã nguồn mở cho macOS, Windows và Linux, vận hành bởi engine Rust siêu tốc: đủ Telex & VNI, dấu thanh chuẩn mới, macro, tự nhớ ngôn ngữ theo từng app. Nhẹ dưới 2 MB, cài chưa tới một phút.",
+      "Bộ gõ tiếng Việt mã nguồn mở cho macOS, Windows và Linux, vận hành bởi engine Rust siêu tốc: Telex, VNI & Simple Telex, dấu thanh chuẩn mới, macro, tự nhớ ngôn ngữ theo từng app. Miễn phí, cài chưa tới một phút.",
     keywords:
-      "bộ gõ tiếng Việt, macOS, Windows, Linux, Telex, VNI, Vietnamese input method, UVie",
+      "bộ gõ tiếng Việt, macOS, Windows, Linux, Telex, VNI, Simple Telex, Vietnamese input method, UVie",
   },
   nav: {
+    platforms: "Nền tảng",
     features: "Tính năng",
     performance: "Hiệu năng",
     download: "Tải xuống",
     github: "GitHub",
   },
   hero: {
-    badge: "Mã nguồn mở • MIT OR Apache-2.0",
+    newsTag: "v3.0",
+    newsLabel: "Chế độ Input Source thử nghiệm trên macOS",
     title: "Gõ tiếng Việt",
     titleHighlight: "nhanh như nghĩ",
     subtitle:
       "Bộ gõ tiếng Việt cho macOS, Windows và Linux với engine Rust siêu tốc - mỗi phím chỉ tốn chưa tới một micro giây. Nhẹ, chuẩn chính tả, và không bao giờ làm bạn phải chờ.",
-    ctaDownload: "Tải UVie",
     ctaGithub: "Xem trên GitHub",
-    ctaNote: "macOS 13+ • Windows 10/11 • Debian/Ubuntu & mọi distro • Miễn phí",
-    demoLabel: "Trải nghiệm trực tiếp",
+    ctaNote:
+      "Miễn phí & mã nguồn mở • macOS 13+ • Windows 10/11 • X11 & Wayland",
     demoHint: "Engine xử lý từng phím gõ ngay tại chỗ",
+    chips: ["~110 ns / phím", "0 cấp phát heap", "Telex · VNI · Simple Telex"],
+  },
+  marquee: {
+    pairs: [
+      { raw: "chaof", out: "chào" },
+      { raw: "vieetj", out: "việt" },
+      { raw: "dduowcj", out: "được" },
+      { raw: "nghieengs", out: "nghiếng" },
+      { raw: "tieengs", out: "tiếng" },
+      { raw: "hoas", out: "hoá" },
+      { raw: "viets", out: "viết" },
+      { raw: "uwowng", out: "ương" },
+      { raw: "ddieemr", out: "điểm" },
+      { raw: "thuwcs", out: "thức" },
+    ],
   },
   stats: {
     items: [
-      { value: "< 1 µs", label: "cho mỗi từ gõ" },
-      { value: "1.7 MB", label: "bộ cài DMG" },
-      { value: "~14 MB", label: "RAM khi chạy nền" },
+      { value: "~110 ns", label: "cho mỗi phím gõ" },
       { value: "99.98%", label: "độ chính xác Telex" },
+      { value: "~23 MB", label: "RAM khi chạy nền (macOS)" },
+      { value: "3", label: "nền tảng, một engine" },
     ],
+  },
+  platforms: {
+    eyebrow: "Nền tảng",
+    title: "Một engine, ba nền tảng",
+    subtitle:
+      "Cùng hành vi gõ, cùng độ chính xác - chọn bản cho hệ điều hành của bạn.",
+    ctaDownload: "Tải xuống",
+    ctaSource: "Mã nguồn",
+    cards: [
+      {
+        name: "macOS",
+        tagline: "UVieMac",
+        requirement: "macOS 13+ • Apple Silicon & Intel",
+        bullets: [
+          "Ứng dụng menu bar gọn nhẹ, không icon Dock",
+          "Chạm Fn hay phím tắt tự đặt để đổi Anh/Việt",
+          "Gõ được cả trong Spotlight nhờ chế độ AX",
+          "Tự cập nhật qua Sparkle, đã ký & notarize",
+        ],
+      },
+      {
+        name: "Windows",
+        tagline: "UVie for Windows",
+        requirement: "Windows 10 1809+ / 11 • x64",
+        bullets: [
+          "Một exe duy nhất, không cần thêm runtime",
+          "Cài đặt theo user - không cần quyền admin",
+          "Ctrl+Shift+Z đổi Anh/Việt ở mọi ứng dụng",
+          "Giao diện cài đặt Slint sáng/tối, nằm gọn ở khay",
+        ],
+      },
+      {
+        name: "Linux",
+        tagline: "UVie for Linux",
+        requirement: "X11 & mọi compositor Wayland • x86_64",
+        bullets: [
+          "Ba đường tích hợp: daemon, IBus hoặc Fcitx5",
+          "Daemon đọc evdev nên phủ cả X11 lẫn Wayland",
+          "Cài qua apt trên Debian/Ubuntu, tarball cho distro khác",
+          "Cấu hình tự nạp lại khi đổi file settings",
+        ],
+      },
+    ],
+    winShowcase: {
+      title: "UVie for Windows, gọn trong một exe",
+      note: "Cài qua uvie-win-x64-setup.exe (không cần UAC/admin), hoặc giải nén zip và chạy uvie-win.exe - icon UVie hiện trên khay hệ thống. Hook bàn phím mức thấp hoạt động trong mọi ứng dụng; danh sách loại trừ và app Chromium chọn được từ tiến trình đang chạy. Lưu ý: app chạy bằng quyền admin sẽ không được xử lý.",
+      zipCta: "Tải bản zip",
+      screenshotAlt: "Cửa sổ cài đặt UVie for Windows",
+    },
+    linux: {
+      title: "Ba đường cài trên Linux - chọn một",
+      pathsLabel: "Chọn 1 trong 3 đường (đừng bật đồng thời)",
+      paths: [
+        {
+          name: "uvie",
+          desc: "daemon evdev + settings UI - độc lập, không cần IM framework",
+        },
+        {
+          name: "ibus-uvie",
+          desc: "IBus engine với preedit thật - mặc định trên GNOME",
+        },
+        { name: "fcitx5-uvie", desc: "Fcitx5 addon - KDE và hơn thế" },
+      ],
+      debianTitle: "Debian / Ubuntu / Mint - qua apt",
+      debianSteps: [
+        "curl -fsSL https://uvie-project.github.io/uvie-linux/uvie-repo-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/uvie.gpg",
+        "echo \"deb [signed-by=/usr/share/keyrings/uvie.gpg] https://uvie-project.github.io/uvie-linux stable main\" | sudo tee /etc/apt/sources.list.d/uvie.list",
+        "sudo apt update && sudo apt install uvie   # hoặc ibus-uvie / fcitx5-uvie",
+      ],
+      otherTitle: "Distro khác (Fedora, Arch, ...) - tarball",
+      otherSteps: [
+        "tar -xzf uvie-for-linux-x86_64.tar.gz",
+        "cd uvie-for-linux-x86_64 && ./install.sh",
+      ],
+      footnote:
+        "Daemon cần nhóm input và quyền /dev/uinput (xem README). Macro chỉ có trên đường daemon; nhớ ngôn ngữ theo app chỉ hoạt động trên X11 - Wayland không lộ danh tính cửa sổ.",
+      cta: "Xem hướng dẫn apt repo",
+    },
   },
   features: {
     eyebrow: "Tính năng",
     title: "Đủ mọi thứ bạn cần ở một bộ gõ",
     subtitle:
-      "Tính năng nằm ngay trong lõi engine - không phải vá víu bên ngoài.",
+      "Tính năng nằm ngay trong lõi engine - hành xử giống nhau trên cả ba hệ điều hành.",
     items: [
       {
-        title: "Telex & VNI",
+        icon: "keyboard",
+        title: "Telex, VNI & Simple Telex",
         description:
-          "Hỗ trợ trọn vẹn hai kiểu gõ thông dụng nhất. Đổi kiểu gõ bất cứ lúc nào trong phần cài đặt.",
+          "Đủ cả ba kiểu gõ phổ biến, đổi bất cứ lúc nào trong phần cài đặt.",
       },
       {
+        icon: "sparkles",
         title: "Dấu thanh chuẩn mới",
         description:
           "Tuỳ chọn đặt dấu theo chính tả hiện đại: gõ hoas ra hoá, thay vì hoà.",
       },
       {
+        icon: "wand",
         title: "Viết tắt vần cuối",
         description:
           "g thành ng, h thành nh: gõ đạg ra đặng, nhah ra nhạnh. Tuỳ chọn, mặc định tắt.",
       },
       {
+        icon: "pen",
         title: "Sửa từ đã gõ",
         description:
           "Lùi con trỏ về một trong 8 từ gần nhất - kể cả vào giữa từ - rồi gõ phím dấu, từ được dựng lại ngay tại chỗ.",
+        visual: "edit",
       },
       {
+        icon: "undo",
         title: "Esc trả lại chữ gốc",
         description:
-          "Dấu lỡ đặt sai ý? Nhấn Escape để khôi phục đúng chuỗi phím đã gõ - viêt lại thành vieet.",
+          "Dấu lỡ đặt sai ý? Nhấn Escape để khôi phục đúng chuỗi phím đã gõ.",
+        visual: "esc",
       },
       {
+        icon: "languages",
         title: "Hiểu cả tiếng Anh",
         description:
-          "Từ điển ~15 nghìn từ giữ nguyên chữ tiếng Anh - permission hay system không bị đổi thành tiếng Việt.",
+          "Từ điển ~18 nghìn từ giữ nguyên chữ tiếng Anh - permission hay system không bị đổi thành tiếng Việt; các từ không phải tiếng Việt như law, after cũng được trả lại nguyên trạng.",
       },
       {
+        icon: "zap",
         title: "Macro văn bản",
         description:
           "Đặt gõ tắt riêng cho mình - gõ mk ra mình không, dùng được ở mọi ứng dụng.",
+        visual: "macro",
       },
       {
+        icon: "appwindow",
         title: "Nhớ ngôn ngữ theo app",
         description:
           "Tự bật tiếng Việt ở app quen thuộc, tự tắt ở app không cần - bạn không phải chuyển tay.",
       },
       {
+        icon: "pause",
         title: "Tự nhường chỗ khi cần",
         description:
           "Đang dùng bàn phím Nhật, Hàn, Trung hay Nga? UVie tự tạm dừng, không can thiệp gì cả.",
       },
       {
+        icon: "arrowtoright",
+        title: "Dấu sau vần cuối",
+        description:
+          "Gõ tự nhiên hơn: phím dấu đặt sau phụ âm cuối vẫn được hiểu - viets ra viết.",
+      },
+      {
+        icon: "command",
         title: "Chuyển đổi tức thì",
         description:
           "Nhấn nhanh Fn, đặt phím tắt riêng, hay thậm chí bấm riêng tổ hợp ⌘⇧ cũng đổi được Anh/Việt.",
+        tag: "macOS",
       },
       {
+        icon: "search",
         title: "Gõ được ở mọi nơi",
         description:
-          "Chế độ AX giúp gõ trong Spotlight và ô nhập bảo mật. Ứng dụng Chromium cũng nhận diện sẵn.",
-      },
-      {
-        title: "Nhẹ như không có",
-        description:
-          "Không chiếm chỗ ở Dock, chỉ một icon nhỏ trên menu bar. Gõ cả ngày vẫn chỉ ~0.3% CPU.",
+          "Chế độ AX gõ được cả trong Spotlight (kể cả macOS 26). Ứng dụng Chromium có chế độ tương thích riêng.",
+        tag: "macOS",
       },
     ],
+  },
+  architecture: {
+    eyebrow: "Kiến trúc",
+    title: "Một engine cho mọi nơi",
+    subtitle:
+      "uvie-rs đóng gói engine uvie và lớp điều phối trung lập uvie-host - state machine, phiên gõ, macro, nhớ ngôn ngữ theo app - để cả ba ứng dụng hành xử giống hệt nhau.",
+    engineName: "uvie-rs",
+    engineDesc: "engine uvie + lớp uvie-host trung lập",
+    nodes: [
+      {
+        name: "UVieMac",
+        tech: "Swift · CGEventTap · link libuvie.a qua FFI",
+      },
+      {
+        name: "uvie-win",
+        tech: "Rust · Win32 low-level hook · SendInput",
+      },
+      {
+        name: "uvie-linux",
+        tech: "Rust daemon · vỏ IBus/Fcitx5 C/C++ qua FFI",
+      },
+    ],
+    points: [
+      {
+        title: "Hành vi giống hệt nhau",
+        description:
+          "Windows và Linux dùng chung lớp điều phối uvie-host; macOS điều khiển cùng engine qua FFI - cùng chuỗi phím, cùng một kết quả.",
+      },
+      {
+        title: "C API & thư viện dựng sẵn",
+        description:
+          "Static lib cho macOS universal, Linux x86_64 và Windows x86_64.",
+      },
+      {
+        title: "Mã nguồn mở",
+        description: "Toàn bộ phát hành dưới MIT OR Apache-2.0.",
+      },
+    ],
+    cta: "Khám phá uvie-rs",
   },
   performance: {
     eyebrow: "uvie-rs engine",
     title: "Nhanh đến mức bạn quên mất nó đang chạy",
     subtitle:
-      "Engine viết bằng Rust, không phụ thuộc thư viện ngoài, chạy được cả môi trường no_std. Mỗi phím gõ chỉ là vài phép đổi bit - không dựng lại từ đầu.",
+      "Engine viết bằng Rust, không phụ thuộc thư viện ngoài, đường nóng không cấp phát heap. Mỗi phím gõ chỉ là vài phép đổi bit - không dựng lại từ đầu.",
     bullets: [
       {
         title: "Diff API",
@@ -136,27 +286,29 @@ const vi = {
           "Chuỗi phím được đối chiếu với bảng âm tiết trước khi biến đổi - gõ tiếng Anh thì đi qua nguyên vẹn.",
       },
     ],
-    benchTitle: "Thời gian xử lý mỗi từ (Apple Silicon)",
+    benchTitle: "Thời gian mỗi phép gõ (Apple Silicon, criterion)",
     bench: [
-      { scenario: "Từ ghép - nghiếng", time: "547 ns", note: "9 phím" },
-      { scenario: "Âm tiết sâu - được", time: "476 ns", note: "9 phím" },
-      { scenario: "Gõ rồi xoá liên tục", time: "630 ns", note: "16 phím" },
-      { scenario: "Câu 107 ký tự trộn Việt–Anh", time: "6.4 µs", note: "107 phím" },
+      { scenario: "Tiếng Anh đi qua - ghost", time: "~347 ns", note: "6 phím", ns: 347 },
+      { scenario: "Âm tiết sâu - được", time: "~922 ns", note: "9 phím", ns: 922 },
+      { scenario: "Từ ghép - nghiếng", time: "~1.05 µs", note: "9 phím", ns: 1050 },
+      { scenario: "Gõ rồi xoá liên tục", time: "~1.09 µs", note: "16 phím", ns: 1090 },
+      { scenario: "Câu 107 ký tự trộn Việt-Anh", time: "~11.3 µs", note: "107 phím", ns: 11300 },
     ],
     benchFootnote:
-      "Một phép đo là một nhịp gõ tự nhiên: một từ, một câu, hoặc một vòng gõ rồi xoá.",
+      "Một phép đo là một nhịp gõ tự nhiên: một từ, một câu, hoặc một vòng gõ rồi xoá - trung bình ~110 ns mỗi phím.",
   },
   download: {
     eyebrow: "Tải xuống",
     title: "Sẵn sàng gõ mượt hơn?",
     subtitle:
-      "Miễn phí, mã nguồn mở, cài chưa tới một phút. UVie nằm gọn trên menu bar và không bao giờ phiền bạn.",
-    primary: "Tải DMG cho macOS",
-    secondary: "Xem tất cả bản phát hành",
+      "Miễn phí, mã nguồn mở, cài chưa tới một phút. UVie nằm gọn trên menu bar hay khay hệ thống và không bao giờ phiền bạn.",
+    allReleases: "Xem tất cả bản phát hành",
+    stepsLabel: "Cài đặt chỉ ba bước (ví dụ trên macOS)",
     steps: [
       {
-        title: "Tải & mở DMG",
-        description: "Kéo UVieMac vào thư mục Applications.",
+        title: "Tải & cài đặt",
+        description:
+          "Mở DMG và kéo UVieMac vào Applications. Trên Windows chạy setup, trên Linux cài qua apt - icon nằm gọn ở menu bar/khay.",
       },
       {
         title: "Cấp quyền",
@@ -170,54 +322,9 @@ const vi = {
       },
     ],
   },
-  linuxLaunch: {
-    badge: "Đã ra mắt",
-    title: "UVie for Linux",
-    subtitle:
-      "Cùng engine uvie-rs siêu tốc trên Linux - ba đường tích hợp cho mọi môi trường: daemon evdev độc lập, IBus engine và Fcitx5 addon. Chọn một - đừng bật đồng thời.",
-    cta: "Xem hướng dẫn apt repo",
-    ctaSecondary: "Xem mã nguồn",
-    note: "v1.3.2 • Debian/Ubuntu qua apt, mọi distro khác qua tarball",
-    pathsLabel: "Chọn 1 trong 3 đường",
-    paths: [
-      { name: "uvie", desc: "daemon + settings UI - chạy độc lập, không cần IM framework" },
-      { name: "ibus-uvie", desc: "IBus engine - mặc định trên Ubuntu/GNOME" },
-      { name: "fcitx5-uvie", desc: "Fcitx5 addon" },
-    ],
-    debianTitle: "Debian / Ubuntu / Mint - qua apt",
-    debianSteps: [
-      "curl -fsSL https://uvie-project.github.io/uvie-linux/uvie-repo-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/uvie.gpg",
-      "echo \"deb [signed-by=/usr/share/keyrings/uvie.gpg] https://uvie-project.github.io/uvie-linux stable main\" | sudo tee /etc/apt/sources.list.d/uvie.list",
-      "sudo apt update && sudo apt install uvie   # hoặc ibus-uvie / fcitx5-uvie",
-    ],
-    otherTitle: "Distro khác (Fedora, Arch, ...) - tarball",
-    otherSteps: [
-      "tar -xzf uvie-for-linux-x86_64.tar.gz",
-      "cd uvie-for-linux-x86_64 && ./install.sh",
-    ],
-    footnote:
-      "Daemon cần quyền /dev/uinput và nhóm input (xem README). Sau khi cài ibus-uvie/fcitx5-uvie, restart IBus/Fcitx5 để framework nhận engine.",
-  },
-  windowsLaunch: {
-    badge: "Mới ra mắt",
-    title: "Chào mừng UVie for Windows 🎉",
-    subtitle:
-      "Cùng engine uvie-rs siêu tốc, nay đã chính thức có mặt trên Windows - viết bằng Rust và WinUI 3, gọn nhẹ và mã nguồn mở như bản macOS.",
-    cta: "Tải UVie for Windows",
-    ctaSecondary: "Xem mã nguồn",
-    note: "v1.4.2 • Windows 10/11 64-bit • Miễn phí & mã nguồn mở",
-    installNote:
-      "Cài qua uvie-win-x64-setup.exe, hoặc giải nén zip và chạy uvie-win.exe - icon UVie sẽ hiện trên khay hệ thống. Gói cài đã self-contained, không cần thêm runtime nào.",
-    bullets: [
-      "Telex & VNI đầy đủ",
-      "Macro văn bản",
-      "Nhớ ngôn ngữ theo app",
-      "Tương thích app Chromium",
-    ],
-    screenshotAlt: "Cửa sổ cài đặt UVie for Windows",
-  },
   footer: {
-    tagline: "Bộ gõ tiếng Việt mã nguồn mở - vận hành bởi engine Rust uvie-rs.",
+    tagline:
+      "Bộ gõ tiếng Việt mã nguồn mở cho macOS, Windows và Linux - vận hành bởi engine Rust uvie-rs.",
     projects: "Dự án",
     resources: "Tài nguyên",
     engine: "uvie-rs - Engine Rust",
@@ -227,7 +334,7 @@ const vi = {
     releases: "Bản phát hành",
     issues: "Báo lỗi",
     license: "MIT OR Apache-2.0",
-    rights: "Nhóm UVie. Xây bằng Rust & Swift.",
+    rights: "Nhóm UVie. Xây bằng Rust, Swift & Slint.",
   },
   langLabel: "Tiếng Việt",
   langSwitchTo: "English",
@@ -238,109 +345,258 @@ const en: typeof vi = {
   meta: {
     title: "UVie - Fast, lightweight & accurate Vietnamese input for every OS",
     description:
-      "Open-source Vietnamese input method for macOS, Windows and Linux powered by an ultra-fast Rust engine: Telex & VNI, modern tone placement, macros, per-app language memory. Under 2 MB, ready in a minute.",
+      "Open-source Vietnamese input method for macOS, Windows and Linux powered by an ultra-fast Rust engine: Telex, VNI & Simple Telex, modern tone placement, macros, per-app language memory. Free, ready in a minute.",
     keywords:
-      "Vietnamese input method, macOS, Windows, Linux, Telex, VNI, Vietnamese keyboard, IME, UVie",
+      "Vietnamese input method, macOS, Windows, Linux, Telex, VNI, Simple Telex, Vietnamese keyboard, IME, UVie",
   },
   nav: {
+    platforms: "Platforms",
     features: "Features",
     performance: "Performance",
     download: "Download",
     github: "GitHub",
   },
   hero: {
-    badge: "Open source • MIT OR Apache-2.0",
+    newsTag: "v3.0",
+    newsLabel: "Experimental Input Source mode on macOS",
     title: "Type Vietnamese",
     titleHighlight: "as fast as you think",
     subtitle:
       "A Vietnamese input method for macOS, Windows and Linux powered by an ultra-fast Rust engine - under a microsecond per keystroke. Lightweight, accurate, and respectful of how you type.",
-    ctaDownload: "Download UVie",
     ctaGithub: "View on GitHub",
-    ctaNote: "macOS 13+ • Windows 10/11 • Debian/Ubuntu & any distro • Free",
-    demoLabel: "Live demo",
+    ctaNote: "Free & open source • macOS 13+ • Windows 10/11 • X11 & Wayland",
     demoHint: "The engine processes every keystroke in real time",
+    chips: ["~110 ns / key", "0 heap alloc", "Telex · VNI · Simple Telex"],
+  },
+  marquee: {
+    pairs: [
+      { raw: "chaof", out: "chào" },
+      { raw: "vieetj", out: "việt" },
+      { raw: "dduowcj", out: "được" },
+      { raw: "nghieengs", out: "nghiếng" },
+      { raw: "tieengs", out: "tiếng" },
+      { raw: "hoas", out: "hoá" },
+      { raw: "viets", out: "viết" },
+      { raw: "uwowng", out: "ương" },
+      { raw: "ddieemr", out: "điểm" },
+      { raw: "thuwcs", out: "thức" },
+    ],
   },
   stats: {
     items: [
-      { value: "< 1 µs", label: "per typed word" },
-      { value: "1.7 MB", label: "DMG download size" },
-      { value: "~14 MB", label: "RAM in background" },
+      { value: "~110 ns", label: "per keystroke" },
       { value: "99.98%", label: "Telex accuracy" },
+      { value: "~23 MB", label: "RAM in background (macOS)" },
+      { value: "3", label: "platforms, one engine" },
     ],
+  },
+  platforms: {
+    eyebrow: "Platforms",
+    title: "One engine, three platforms",
+    subtitle:
+      "The same typing behavior and accuracy everywhere - pick the build for your OS.",
+    ctaDownload: "Download",
+    ctaSource: "Source",
+    cards: [
+      {
+        name: "macOS",
+        tagline: "UVieMac",
+        requirement: "macOS 13+ • Apple Silicon & Intel",
+        bullets: [
+          "Lightweight menu bar app, no Dock icon",
+          "Tap Fn or a custom shortcut to toggle Vi/En",
+          "Types in Spotlight too, thanks to AX mode",
+          "Sparkle auto-update, signed & notarized",
+        ],
+      },
+      {
+        name: "Windows",
+        tagline: "UVie for Windows",
+        requirement: "Windows 10 1809+ / 11 • x64",
+        bullets: [
+          "Single self-contained exe, no extra runtime",
+          "Per-user installer - no admin or UAC prompt",
+          "Ctrl+Shift+Z toggles Vi/En in every app",
+          "Light/dark Slint settings UI, lives in the tray",
+        ],
+      },
+      {
+        name: "Linux",
+        tagline: "UVie for Linux",
+        requirement: "X11 & every Wayland compositor • x86_64",
+        bullets: [
+          "Three integration paths: daemon, IBus or Fcitx5",
+          "The daemon reads evdev, covering X11 and Wayland",
+          "apt repo for Debian/Ubuntu, tarball for other distros",
+          "Config hot-reloads when the settings file changes",
+        ],
+      },
+    ],
+    winShowcase: {
+      title: "UVie for Windows, packed in one exe",
+      note: "Install via uvie-win-x64-setup.exe (no UAC/admin), or unzip and run uvie-win.exe - the UVie icon appears in the system tray. A low-level keyboard hook works in every app; the exclusion and Chromium lists can pick from running processes. Note: elevated (admin) apps are not composed.",
+      zipCta: "Download the zip",
+      screenshotAlt: "UVie for Windows settings window",
+    },
+    linux: {
+      title: "Three ways to install on Linux - pick one",
+      pathsLabel: "Pick 1 of 3 paths (do not run them together)",
+      paths: [
+        {
+          name: "uvie",
+          desc: "evdev daemon + settings UI - standalone, no IM framework needed",
+        },
+        {
+          name: "ibus-uvie",
+          desc: "IBus engine with real preedit - default on GNOME",
+        },
+        { name: "fcitx5-uvie", desc: "Fcitx5 addon - KDE and beyond" },
+      ],
+      debianTitle: "Debian / Ubuntu / Mint - via apt",
+      debianSteps: [
+        "curl -fsSL https://uvie-project.github.io/uvie-linux/uvie-repo-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/uvie.gpg",
+        "echo \"deb [signed-by=/usr/share/keyrings/uvie.gpg] https://uvie-project.github.io/uvie-linux stable main\" | sudo tee /etc/apt/sources.list.d/uvie.list",
+        "sudo apt update && sudo apt install uvie   # or ibus-uvie / fcitx5-uvie",
+      ],
+      otherTitle: "Other distros (Fedora, Arch, ...) - tarball",
+      otherSteps: [
+        "tar -xzf uvie-for-linux-x86_64.tar.gz",
+        "cd uvie-for-linux-x86_64 && ./install.sh",
+      ],
+      footnote:
+        "The daemon needs the input group and /dev/uinput access (see README). Macros only exist on the daemon path; per-app memory only works on X11 - Wayland hides window identity.",
+      cta: "See the apt repo guide",
+    },
   },
   features: {
     eyebrow: "Features",
     title: "Everything you need from an input method",
     subtitle:
-      "Built into the heart of the engine - not patched on top of character passes.",
+      "Built into the heart of the engine - identical behavior on all three operating systems.",
     items: [
       {
-        title: "Telex & VNI",
+        icon: "keyboard",
+        title: "Telex, VNI & Simple Telex",
         description:
-          "Full support for both popular input methods. Switch anytime in settings.",
+          "All three popular input methods, switchable anytime in settings.",
       },
       {
+        icon: "sparkles",
         title: "Modern orthography",
         description:
           "Optional tone placement per the new standard: hoas → hoá instead of hoà.",
       },
       {
+        icon: "wand",
         title: "Relaxed coda",
         description:
           "g → ng, h → nh: type đạg instead of đặng, nhah instead of nhạnh. Optional, off by default.",
       },
       {
+        icon: "pen",
         title: "Edit committed words",
         description:
           "Arrow back into any of the last 8 words - even mid-word - and type a tone key; the word re-renders in place.",
+        visual: "edit",
       },
       {
+        icon: "undo",
         title: "Esc restores raw input",
         description:
-          "Tone landed where you didn't mean it? Escape restores the exact keys you typed - viêt back to vieet.",
+          "Tone landed where you didn't mean it? Escape restores the exact keys you typed.",
+        visual: "esc",
       },
       {
+        icon: "languages",
         title: "Understands English",
         description:
-          "A ~15k-word dictionary keeps English literal - permission and system stay English while Vietnamese still gets tones.",
+          "A ~18k-word dictionary keeps English literal - permission and system stay English; non-Vietnamese tokens like law or after restore verbatim at word boundary.",
       },
       {
+        icon: "zap",
         title: "Text macros",
         description:
           "Your own abbreviations everywhere - mk → mình không, expanded in any app.",
+        visual: "macro",
       },
       {
+        icon: "appwindow",
         title: "Per-app language memory",
         description:
           "Automatically toggles Vietnamese on or off for each application, remembering your choice.",
       },
       {
+        icon: "pause",
         title: "Non-Latin auto-pause",
         description:
-          "Pauses itself when a non-Latin keyboard is active - Japanese, Korean, Chinese, Russian…",
+          "Pauses itself when a non-Latin keyboard is active - Japanese, Korean, Chinese, Russian.",
       },
       {
+        icon: "arrowtoright",
+        title: "Post-coda tone keys",
+        description:
+          "Type more naturally: tone keys after the final consonant still work - viets becomes viết.",
+      },
+      {
+        icon: "command",
         title: "Instant switching",
         description:
           "Tap Fn, a custom global shortcut, or even a modifier-only chord like bare ⌘⇧.",
+        tag: "macOS",
       },
       {
+        icon: "search",
         title: "Works everywhere",
         description:
-          "AX mode for Spotlight and secure text fields. Chromium apps handled natively.",
-      },
-      {
-        title: "Featherweight",
-        description:
-          "No Dock icon - lives in the menu bar. ~0.3% CPU while typing, 1.7 MB on disk.",
+          "AX mode types in Spotlight, including on macOS 26. Chromium apps get a dedicated compatibility mode.",
+        tag: "macOS",
       },
     ],
+  },
+  architecture: {
+    eyebrow: "Architecture",
+    title: "One engine everywhere",
+    subtitle:
+      "uvie-rs bundles the uvie engine and the platform-neutral uvie-host layer - dispatcher state machine, engine session, macros, per-app memory - so all three apps behave identically.",
+    engineName: "uvie-rs",
+    engineDesc: "uvie engine + the platform-neutral uvie-host layer",
+    nodes: [
+      {
+        name: "UVieMac",
+        tech: "Swift · CGEventTap · links libuvie.a over FFI",
+      },
+      {
+        name: "uvie-win",
+        tech: "Rust · Win32 low-level hook · SendInput",
+      },
+      {
+        name: "uvie-linux",
+        tech: "Rust daemon · C/C++ IBus/Fcitx5 shells over FFI",
+      },
+    ],
+    points: [
+      {
+        title: "Identical behavior",
+        description:
+          "Windows and Linux share the uvie-host dispatch layer; macOS drives the same engine over FFI - same keystrokes, same result.",
+      },
+      {
+        title: "C API & prebuilt libs",
+        description:
+          "Static libraries for macOS universal, Linux x86_64 and Windows x86_64.",
+      },
+      {
+        title: "Open source",
+        description: "Everything is released under MIT OR Apache-2.0.",
+      },
+    ],
+    cta: "Explore uvie-rs",
   },
   performance: {
     eyebrow: "uvie-rs engine",
     title: "So fast you'll never think about it",
     subtitle:
-      "A Rust engine with zero dependencies, no_std compatible, with a fully stack-allocated hot path. Every keystroke is a bit-flip, not a rebuild.",
+      "A Rust engine with zero dependencies and a fully stack-allocated hot path. Every keystroke is a bit-flip, not a rebuild.",
     bullets: [
       {
         title: "Diff-based API",
@@ -363,88 +619,45 @@ const en: typeof vi = {
           "Raw keystrokes are validated against syllable tables - English passes through untouched.",
       },
     ],
-    benchTitle: "Time per typed word (Apple Silicon)",
+    benchTitle: "Time per operation (Apple Silicon, criterion)",
     bench: [
-      { scenario: "Compound word - nghiếng", time: "547 ns", note: "9 keys" },
-      { scenario: "Deep syllable - được", time: "476 ns", note: "9 keys" },
-      { scenario: "Type + backspace burst", time: "630 ns", note: "16 keys" },
-      { scenario: "107-char mixed sentence", time: "6.4 µs", note: "107 keys" },
+      { scenario: "English passthrough - ghost", time: "~347 ns", note: "6 keys", ns: 347 },
+      { scenario: "Deep syllable - được", time: "~922 ns", note: "9 keys", ns: 922 },
+      { scenario: "Compound word - nghiếng", time: "~1.05 µs", note: "9 keys", ns: 1050 },
+      { scenario: "Type + backspace burst", time: "~1.09 µs", note: "16 keys", ns: 1090 },
+      { scenario: "107-char mixed sentence", time: "~11.3 µs", note: "107 keys", ns: 11300 },
     ],
     benchFootnote:
-      "One operation = one natural typing unit (a word, a sentence, or a type + delete cycle).",
+      "One operation = one natural typing unit (a word, a sentence, or a type + delete cycle) - about ~110 ns per keystroke.",
   },
   download: {
     eyebrow: "Download",
-    title: "Ready to type faster?",
+    title: "Ready to type more smoothly?",
     subtitle:
-      "Free, open source, and installed in a minute. UVie lives in your menu bar and stays out of the way.",
-    primary: "Download DMG for macOS",
-    secondary: "Browse all releases",
+      "Free, open source, and set up in under a minute. UVie lives quietly in the menu bar or system tray and never nags you.",
+    allReleases: "See all releases",
+    stepsLabel: "Three steps to install (macOS example)",
     steps: [
       {
-        title: "Download & open",
-        description: "Open the DMG and drag UVieMac into Applications.",
+        title: "Download & install",
+        description:
+          "Open the DMG and drag UVieMac to Applications. On Windows run the setup; on Linux install via apt - the icon lives in the menu bar/tray.",
       },
       {
-        title: "Grant access",
+        title: "Grant permission",
         description:
-          "Follow onboarding - grant Accessibility (and Input Monitoring on macOS 15+).",
+          "Follow the prompts - grant Accessibility (and Input Monitoring on macOS 15+).",
       },
       {
         title: "Start typing",
         description:
-          "A V / E icon appears in the menu bar. Tap Fn to switch languages.",
+          "The V / E icon appears in the menu bar. Tap Fn to switch En/Vi.",
       },
     ],
   },
-  linuxLaunch: {
-    badge: "Now available",
-    title: "UVie for Linux",
-    subtitle:
-      "The same ultra-fast uvie-rs engine on Linux - three integration paths for every setup: a standalone evdev daemon, an IBus engine, and a Fcitx5 addon. Pick one - do not run them together.",
-    cta: "See the apt repo guide",
-    ctaSecondary: "View source",
-    note: "v1.3.2 • Debian/Ubuntu via apt, every other distro via tarball",
-    pathsLabel: "Pick 1 of 3 paths",
-    paths: [
-      { name: "uvie", desc: "daemon + settings UI - standalone, no IM framework needed" },
-      { name: "ibus-uvie", desc: "IBus engine - default on Ubuntu/GNOME" },
-      { name: "fcitx5-uvie", desc: "Fcitx5 addon" },
-    ],
-    debianTitle: "Debian / Ubuntu / Mint - via apt",
-    debianSteps: [
-      "curl -fsSL https://uvie-project.github.io/uvie-linux/uvie-repo-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/uvie.gpg",
-      "echo \"deb [signed-by=/usr/share/keyrings/uvie.gpg] https://uvie-project.github.io/uvie-linux stable main\" | sudo tee /etc/apt/sources.list.d/uvie.list",
-      "sudo apt update && sudo apt install uvie   # or ibus-uvie / fcitx5-uvie",
-    ],
-    otherTitle: "Other distros (Fedora, Arch, ...) - tarball",
-    otherSteps: [
-      "tar -xzf uvie-for-linux-x86_64.tar.gz",
-      "cd uvie-for-linux-x86_64 && ./install.sh",
-    ],
-    footnote:
-      "The daemon needs /dev/uinput access and the input group (see README). After installing ibus-uvie/fcitx5-uvie, restart IBus/Fcitx5 so the framework picks up the engine.",
-  },
-  windowsLaunch: {
-    badge: "Just launched",
-    title: "Welcome UVie for Windows 🎉",
-    subtitle:
-      "The same ultra-fast uvie-rs engine, now officially on Windows - built in Rust with WinUI 3, as light and open as the macOS app.",
-    cta: "Download UVie for Windows",
-    ctaSecondary: "View source",
-    note: "v1.4.2 • Windows 10/11 64-bit • Free & open source",
-    installNote:
-      "Install via uvie-win-x64-setup.exe, or unzip and run uvie-win.exe - the UVie icon appears in the system tray. The package is self-contained, no extra runtime needed.",
-    bullets: [
-      "Full Telex & VNI",
-      "Text macros",
-      "Per-app language memory",
-      "Chromium app compatible",
-    ],
-    screenshotAlt: "UVie for Windows settings window",
-  },
   footer: {
-    tagline: "Open-source Vietnamese input method, powered by the uvie-rs Rust engine.",
+    tagline:
+      "Open-source Vietnamese input method for macOS, Windows and Linux, powered by the uvie-rs Rust engine.",
     projects: "Project",
     resources: "Resources",
     engine: "uvie-rs - Rust engine",
@@ -454,7 +667,7 @@ const en: typeof vi = {
     releases: "Releases",
     issues: "Issue tracker",
     license: "MIT OR Apache-2.0",
-    rights: "The UVie team. Built with Rust & Swift.",
+    rights: "The UVie team. Built with Rust, Swift & Slint.",
   },
   langLabel: "English",
   langSwitchTo: "Tiếng Việt",

@@ -10,7 +10,7 @@ export function ThemeToggle() {
     try {
       localStorage.setItem("uvie-theme", next ? "dark" : "light");
     } catch {
-      // storage unavailable — theme just won't persist
+      // storage unavailable - theme just won't persist
     }
   }
 

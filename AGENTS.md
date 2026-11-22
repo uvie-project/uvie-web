@@ -47,7 +47,21 @@ npx serve out      # Serve the production export locally
 
 - Vietnamese copy lives in `src/lib/i18n.ts` (`vi` dict) — keep `en`
   structurally identical; TypeScript enforces it.
+- Release versions live in `VERSIONS` in `src/lib/site.ts` - bump them
+  there on release; download URLs and version badges interpolate them.
 - Internal links go through `href()` from `src/lib/site.ts` so a
   sub-path deployment keeps working.
 - Animations must respect `prefers-reduced-motion` (the `Reveal`
-  wrappers already do via `useReducedMotion`).
+  wrappers already do via `useReducedMotion`; CSS keyframes are killed
+  by a media query in `globals.css`).
+
+## Page structure
+
+One file per section in `src/components/landing/`: `hero`, `marquee`,
+`stats`, `platforms` (cards + `id="windows"` showcase + `id="linux"`
+install block), `features` (bento), `architecture`, `performance`,
+`download`, plus shared `section-heading`. Client-only animation
+helpers (`Reveal` variants, `SpotlightCard`, `CountUp`, `Tilt`,
+`CopyButton`, `BenchBar`, `BeamPath`, `ScrollProgress`, `MobileMenu`)
+live in `src/components/motion.tsx`; all text still renders from
+server components so it lands in the exported HTML.
