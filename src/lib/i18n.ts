@@ -177,7 +177,7 @@ const vi = {
       "Cùng engine uvie-rs siêu tốc trên Linux - ba đường tích hợp cho mọi môi trường: daemon evdev độc lập, IBus engine và Fcitx5 addon. Chọn một - đừng bật đồng thời.",
     cta: "Xem hướng dẫn apt repo",
     ctaSecondary: "Xem mã nguồn",
-    note: "v1.3.1 • Debian/Ubuntu qua apt, mọi distro khác qua tarball",
+    note: "v1.3.2 • Debian/Ubuntu qua apt, mọi distro khác qua tarball",
     pathsLabel: "Chọn 1 trong 3 đường",
     paths: [
       { name: "uvie", desc: "daemon + settings UI - chạy độc lập, không cần IM framework" },
@@ -205,7 +205,7 @@ const vi = {
       "Cùng engine uvie-rs siêu tốc, nay đã chính thức có mặt trên Windows - viết bằng Rust và WinUI 3, gọn nhẹ và mã nguồn mở như bản macOS.",
     cta: "Tải UVie for Windows",
     ctaSecondary: "Xem mã nguồn",
-    note: "v1.4.1 • Windows 10/11 64-bit • Miễn phí & mã nguồn mở",
+    note: "v1.4.2 • Windows 10/11 64-bit • Miễn phí & mã nguồn mở",
     installNote:
       "Cài qua uvie-win-x64-setup.exe, hoặc giải nén zip và chạy uvie-win.exe - icon UVie sẽ hiện trên khay hệ thống. Gói cài đã self-contained, không cần thêm runtime nào.",
     bullets: [
@@ -404,7 +404,7 @@ const en: typeof vi = {
       "The same ultra-fast uvie-rs engine on Linux - three integration paths for every setup: a standalone evdev daemon, an IBus engine, and a Fcitx5 addon. Pick one - do not run them together.",
     cta: "See the apt repo guide",
     ctaSecondary: "View source",
-    note: "v1.3.1 • Debian/Ubuntu via apt, every other distro via tarball",
+    note: "v1.3.2 • Debian/Ubuntu via apt, every other distro via tarball",
     pathsLabel: "Pick 1 of 3 paths",
     paths: [
       { name: "uvie", desc: "daemon + settings UI - standalone, no IM framework needed" },
@@ -432,7 +432,7 @@ const en: typeof vi = {
       "The same ultra-fast uvie-rs engine, now officially on Windows - built in Rust with WinUI 3, as light and open as the macOS app.",
     cta: "Download UVie for Windows",
     ctaSecondary: "View source",
-    note: "v1.4.1 • Windows 10/11 64-bit • Free & open source",
+    note: "v1.4.2 • Windows 10/11 64-bit • Free & open source",
     installNote:
       "Install via uvie-win-x64-setup.exe, or unzip and run uvie-win.exe - the UVie icon appears in the system tray. The package is self-contained, no extra runtime needed.",
     bullets: [
