@@ -2,15 +2,21 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { AppleIcon, LinuxIcon, WindowsIcon } from "@/components/os-icons";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion";
 import type { Dictionary } from "@/lib/i18n";
-import { LINKS, VERSIONS } from "@/lib/site";
+import type { Releases } from "@/lib/releases";
+import { LINKS } from "@/lib/site";
 
-const BUTTONS = [
-  { name: "macOS", version: `v${VERSIONS.mac}`, link: LINKS.macDownload, Icon: AppleIcon },
-  { name: "Windows", version: `v${VERSIONS.win}`, link: LINKS.winInstaller, Icon: WindowsIcon },
-  { name: "Linux", version: `v${VERSIONS.linux}`, link: LINKS.aptRepo, Icon: LinuxIcon },
-];
-
-export function DownloadSection({ dict }: { dict: Dictionary }) {
+export function DownloadSection({
+  dict,
+  releases,
+}: {
+  dict: Dictionary;
+  releases: Releases;
+}) {
+  const buttons = [
+    { name: "macOS", version: `v${releases.mac.version}`, link: releases.mac.dmg, Icon: AppleIcon },
+    { name: "Windows", version: `v${releases.win.version}`, link: releases.win.installer, Icon: WindowsIcon },
+    { name: "Linux", version: `v${releases.linux.version}`, link: LINKS.aptRepo, Icon: LinuxIcon },
+  ];
   const d = dict.download;
   return (
     <section id="download" className="scroll-mt-20">
@@ -35,7 +41,7 @@ export function DownloadSection({ dict }: { dict: Dictionary }) {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                {BUTTONS.map(({ name, version, link, Icon }) => (
+                {buttons.map(({ name, version, link, Icon }) => (
                   <a
                     key={name}
                     href={link}

@@ -47,8 +47,11 @@ npx serve out      # Serve the production export locally
 
 - Vietnamese copy lives in `src/lib/i18n.ts` (`vi` dict) — keep `en`
   structurally identical; TypeScript enforces it.
-- Release versions live in `VERSIONS` in `src/lib/site.ts` - bump them
-  there on release; download URLs and version badges interpolate them.
+- Release versions + asset URLs are fetched from the GitHub Releases API
+  at build time by `src/lib/releases.ts` (`getReleases`, React-cached);
+  deploys rebuild every 6 hours on a schedule. `FALLBACK_VERSIONS` in
+  `src/lib/site.ts` is only the offline fallback. Run the Deploy workflow
+  manually for an immediate refresh after a release.
 - Internal links go through `href()` from `src/lib/site.ts` so a
   sub-path deployment keeps working.
 - Animations must respect `prefers-reduced-motion` (the `Reveal`

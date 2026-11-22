@@ -12,28 +12,8 @@ import {
 } from "@/components/motion";
 import { SectionHeading } from "@/components/landing/section-heading";
 import type { Dictionary } from "@/lib/i18n";
-import { href, LINKS, VERSIONS } from "@/lib/site";
-
-const CARD_META = [
-  {
-    Icon: AppleIcon,
-    version: `v${VERSIONS.mac}`,
-    download: LINKS.macDownload,
-    source: LINKS.repoMac,
-  },
-  {
-    Icon: WindowsIcon,
-    version: `v${VERSIONS.win}`,
-    download: LINKS.winInstaller,
-    source: LINKS.repoWin,
-  },
-  {
-    Icon: LinuxIcon,
-    version: `v${VERSIONS.linux}`,
-    download: LINKS.aptRepo,
-    source: LINKS.repoLinux,
-  },
-];
+import type { Releases } from "@/lib/releases";
+import { href, LINKS } from "@/lib/site";
 
 function TerminalBlock({ title, lines }: { title: string; lines: string[] }) {
   return (
@@ -60,8 +40,34 @@ function TerminalBlock({ title, lines }: { title: string; lines: string[] }) {
   );
 }
 
-export function Platforms({ dict }: { dict: Dictionary }) {
+export function Platforms({
+  dict,
+  releases,
+}: {
+  dict: Dictionary;
+  releases: Releases;
+}) {
   const p = dict.platforms;
+  const cardMeta = [
+    {
+      Icon: AppleIcon,
+      version: `v${releases.mac.version}`,
+      download: releases.mac.dmg,
+      source: LINKS.repoMac,
+    },
+    {
+      Icon: WindowsIcon,
+      version: `v${releases.win.version}`,
+      download: releases.win.installer,
+      source: LINKS.repoWin,
+    },
+    {
+      Icon: LinuxIcon,
+      version: `v${releases.linux.version}`,
+      download: LINKS.aptRepo,
+      source: LINKS.repoLinux,
+    },
+  ];
   return (
     <section id="platforms" className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
@@ -73,7 +79,7 @@ export function Platforms({ dict }: { dict: Dictionary }) {
 
         <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
           {p.cards.map((card, i) => {
-            const meta = CARD_META[i];
+            const meta = cardMeta[i];
             return (
               <StaggerItem key={card.name}>
                 <SpotlightCard className="h-full rounded-2xl">
@@ -144,16 +150,16 @@ export function Platforms({ dict }: { dict: Dictionary }) {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href={LINKS.winInstaller}
+                  href={releases.win.installer}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring active:translate-y-px"
                 >
                   <Download className="size-4" />
-                  {p.ctaDownload} · v{VERSIONS.win}
+                  {p.ctaDownload} · v{releases.win.version}
                 </a>
                 <a
-                  href={LINKS.winDownload}
+                  href={releases.win.zip}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
@@ -233,13 +239,13 @@ export function Platforms({ dict }: { dict: Dictionary }) {
                 {p.linux.cta}
               </a>
               <a
-                href={LINKS.linuxDownload}
+                href={releases.linux.tarball}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <Download className="size-4" />
-                tarball · v{VERSIONS.linux}
+                tarball · v{releases.linux.version}
               </a>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">

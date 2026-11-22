@@ -4,15 +4,15 @@ import { AppleIcon, LinuxIcon, WindowsIcon } from "@/components/os-icons";
 import { Bob, Reveal, StaggerGroup, StaggerItem, Tilt } from "@/components/motion";
 import { TypingDemo } from "@/components/typing-demo";
 import type { Dictionary } from "@/lib/i18n";
-import { LINKS, VERSIONS } from "@/lib/site";
+import type { Releases } from "@/lib/releases";
+import { LINKS } from "@/lib/site";
 
-const PLATFORM_BUTTONS = [
-  { name: "macOS", version: `v${VERSIONS.mac}`, link: LINKS.macDownload, Icon: AppleIcon },
-  { name: "Windows", version: `v${VERSIONS.win}`, link: LINKS.winInstaller, Icon: WindowsIcon },
-  { name: "Linux", version: `v${VERSIONS.linux}`, link: LINKS.aptRepo, Icon: LinuxIcon },
-];
-
-export function Hero({ dict }: { dict: Dictionary }) {
+export function Hero({ dict, releases }: { dict: Dictionary; releases: Releases }) {
+  const platformButtons = [
+    { name: "macOS", version: `v${releases.mac.version}`, link: releases.mac.dmg, Icon: AppleIcon },
+    { name: "Windows", version: `v${releases.win.version}`, link: releases.win.installer, Icon: WindowsIcon },
+    { name: "Linux", version: `v${releases.linux.version}`, link: LINKS.aptRepo, Icon: LinuxIcon },
+  ];
   const titleWords = dict.hero.title.split(" ");
   const highlightWords = dict.hero.titleHighlight.split(" ");
 
@@ -75,7 +75,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
 
             <StaggerItem blur>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                {PLATFORM_BUTTONS.map(({ name, version, link, Icon }) => (
+                {platformButtons.map(({ name, version, link, Icon }) => (
                   <a
                     key={name}
                     href={link}

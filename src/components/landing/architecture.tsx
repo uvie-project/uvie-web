@@ -3,9 +3,16 @@ import { GithubIcon } from "@/components/github-icon";
 import { BeamPath, Reveal, StaggerGroup, StaggerItem } from "@/components/motion";
 import { SectionHeading } from "@/components/landing/section-heading";
 import type { Dictionary } from "@/lib/i18n";
-import { LINKS, VERSIONS } from "@/lib/site";
+import type { Releases } from "@/lib/releases";
+import { LINKS } from "@/lib/site";
 
-export function Architecture({ dict }: { dict: Dictionary }) {
+export function Architecture({
+  dict,
+  releases,
+}: {
+  dict: Dictionary;
+  releases: Releases;
+}) {
   const a = dict.architecture;
   return (
     <section id="architecture" className="scroll-mt-20">
@@ -27,7 +34,7 @@ export function Architecture({ dict }: { dict: Dictionary }) {
               <span className="mt-2 font-heading text-lg font-extrabold">
                 {a.engineName}
                 <span className="ml-2 font-mono text-xs font-semibold text-muted-foreground">
-                  v{VERSIONS.engine}
+                  v{releases.engine.version}
                 </span>
               </span>
               <span className="mt-1 text-xs leading-relaxed text-muted-foreground">
