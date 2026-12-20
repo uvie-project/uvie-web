@@ -4,6 +4,7 @@ import { Commands, GuideLinks } from "@/components/commands";
 import type { Dictionary } from "@/lib/i18n";
 import type { Releases } from "@/lib/releases";
 import { href, LINKS } from "@/lib/site";
+import { KeyText } from "./key-text";
 import { SectionHeading } from "./section-heading";
 
 export function Platforms({
@@ -16,6 +17,7 @@ export function Platforms({
   const p = dict.platforms;
   const { linux, winShowcase, copy, copied, copyFailed } = p;
   const labels = { copy, copied, copyFailed };
+  const screenshot = href("/images/uvie-win-slint.png");
   return (
     <section id="platforms" className="install">
       <div className="frame spread">
@@ -24,14 +26,18 @@ export function Platforms({
           <GuideLinks />
           {[
             { id: "macos", name: "macOS", repo: LINKS.repoMac, history: LINKS.releases, url: releases.mac.dmg, content: (
-              <><p>{p.mac}</p><p>{p.imk}</p></>
+              <><p>{p.mac}</p><p><KeyText>{p.macTest}</KeyText></p><p>{p.imk}</p></>
             ) },
             { id: "windows", name: "Windows", repo: LINKS.repoWin, history: LINKS.releasesWin, url: releases.win.installer, content: (
               <>
                 <p>{winShowcase.note}</p>
                 <a className="text-link" href={releases.win.zip}>{winShowcase.zipCta}<ArrowUpRight /></a>
-                <Image className="settings" src={href("/images/uvie-win-settings.png")}
-                  alt={winShowcase.screenshotAlt} width={765} height={592} />
+                <p><KeyText>{winShowcase.shortcut}</KeyText></p>
+                <a className="settings" href={screenshot}>
+                  <Image src={screenshot} alt={winShowcase.screenshotAlt} width={1760} height={1520} />
+                  <span className="sr-only">{winShowcase.enlarge}</span>
+                </a>
+                <p>{winShowcase.limitation}</p>
               </>
             ) },
             { id: "linux", name: "Linux", repo: LINKS.repoLinux, history: LINKS.releasesLinux, url: releases.linux.tarball, content: (

@@ -45,7 +45,17 @@ for (const lang of ["vi", "en"]) {
         await expect(page.locator(`#${id} .guide`)).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       }
-      await expect(page.locator("#windows img")).toHaveJSProperty("naturalWidth", 765);
+      const settings = page.locator("#windows .settings");
+      await expect(settings).toHaveAttribute("href", "/uvie-web/images/uvie-win-slint.png");
+      const image = settings.locator("img");
+      await image.evaluate((img: HTMLImageElement) => img.decode());
+      expect(await image.evaluate((img: HTMLImageElement) =>
+        img.naturalWidth >= img.clientWidth * 2 &&
+        Math.abs(img.clientHeight - img.clientWidth * img.naturalHeight / img.naturalWidth) < 2
+      )).toBe(true);
+      if (width === 390 || width === 1440) {
+        await page.locator("#windows").screenshot({ path: info.outputPath("windows.png") });
+      }
       await expect(page.locator('#windows a[href$=".zip"]')).toHaveCount(1);
       await expect(page.locator("#linux pre")).toHaveCount(2);
       expect(errors).toEqual([]);

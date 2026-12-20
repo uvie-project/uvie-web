@@ -7,9 +7,13 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
     <footer className="frame colophon">
       <a className="wordmark" href="#top"><Logo />UVie <ArrowUp size={16} /></a>
-      <span>{dict.footer.rights}</span>
       <a href={LINKS.githubOrg}>GitHub</a>
-      <a href={LINKS.issues}>{dict.footer.issues}</a>
+      <div className="report-links">
+        <span>{dict.footer.issues}:</span>
+        <a href={`${LINKS.repoMac}/issues`}>macOS</a>
+        <a href={`${LINKS.repoWin}/issues`}>Windows</a>
+        <a href={`${LINKS.repoLinux}/issues`}>Linux</a>
+      </div>
       <span>{dict.footer.license}</span>
     </footer>
   );

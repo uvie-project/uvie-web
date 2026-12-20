@@ -18,7 +18,6 @@ export const LINKS = {
   releasesWin: "https://github.com/uvie-project/uvie-win/releases",
   releasesLinux: "https://github.com/uvie-project/uvie-linux/releases",
   aptRepo: "https://uvie-project.github.io/uvie-linux",
-  issues: "https://github.com/uvie-project/uvie-mac/issues",
 } as const;
 
 export function href(path: string): string {

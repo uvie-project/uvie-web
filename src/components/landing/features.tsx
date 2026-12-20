@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n";
+import { KeyText } from "./key-text";
 import { SectionHeading } from "./section-heading";
 import { Tones } from "./tones";
 
@@ -11,7 +12,7 @@ export function Features({ dict }: { dict: Dictionary }) {
         {dict.writing.notes.map(([title, note]) => (
           <div key={title}>
             <dt>{title}</dt>
-            <dd>{note}</dd>
+            <dd><KeyText>{note}</KeyText></dd>
           </div>
         ))}
       </dl>

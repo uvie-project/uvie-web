@@ -228,6 +228,7 @@ h2 { font-size: clamp(2.65rem, 4.3vw, 4rem); line-height: 1.1; font-weight: 560;
 .notes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; }
 .notes dt { border-top: 1px solid var(--rule); padding-block: 1.25rem .5rem; font-weight: 600; }
 .notes dd, #performance p { font-size: .88rem; }
+.notes kbd, .guide kbd { color: var(--foreground); font-weight: 600; white-space: nowrap; }
 
 .install { background: var(--surface); border-block: 1px solid var(--rule); }
 .install .spread { align-items: start; }
@@ -241,7 +242,8 @@ h2 { font-size: clamp(2.65rem, 4.3vw, 4rem); line-height: 1.1; font-weight: 560;
 .guide p, .guide li, .guide ul, #architecture .text-link { margin-block: .85rem; }
 .guide .text-link, #architecture .text-link { color: var(--primary); }
 .guide .actions { margin-top: .65rem; }
-.settings { width: min(100%, 32rem); height: auto; margin-top: 1rem; }
+.settings { display: block; margin-block: 1.25rem; cursor: zoom-in; }
+.settings img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: .5rem; }
 .commands { background: var(--background); padding: .8rem 1.2rem 1.2rem; color: var(--foreground); margin-block: 1rem; }
 .commands > div { gap: .5rem; flex-wrap: wrap; justify-content: space-between; }
 .commands button { color: var(--primary); gap: .4rem; }
@@ -254,6 +256,8 @@ h2 { font-size: clamp(2.65rem, 4.3vw, 4rem); line-height: 1.1; font-weight: 560;
 #performance p { margin-top: 1rem; }
 .colophon { border-top: 1px solid var(--rule); gap: .5rem 2rem; padding-block: 2rem; flex-wrap: wrap; }
 .colophon .wordmark { font-size: 1.15rem; margin-right: auto; }
+.report-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .85rem; }
+.report-links span { color: var(--muted-foreground); }
 .colophon > span { color: var(--muted-foreground); font-size: .8rem; }
 
 @media (max-width: 68rem) {

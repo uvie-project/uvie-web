@@ -11,7 +11,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         <h1>{h.title}<br /><em>{h.accent}</em></h1>
         <p className="lede">{h.subtitle}</p>
         <div className="actions">
-          <a className="download-cta" href="#download"><Download />{h.action}</a>
+          <a className="download-cta" href="#download"><Download />{dict.nav.download}</a>
           <a className="text-link" href="#features">{h.hint} <ArrowDown /></a>
         </div>
       </div>
