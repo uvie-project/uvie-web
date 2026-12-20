@@ -1,13 +1,6 @@
-import { Inter, Nunito } from "next/font/google";
-
-// Nunito's rounded terminals match the "uvie" wordmark in the app icon.
-export const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "600", "700", "800", "900"],
-});
-
-export const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "vietnamese"],
-});
+// Keep both writing systems in the static export, including offline builds.
+import "@fontsource/be-vietnam-pro/400.css";
+import "@fontsource/be-vietnam-pro/600.css";
+import "@fontsource/be-vietnam-pro/700.css";
+import "@fontsource-variable/source-serif-4/wght.css";
+import "@fontsource-variable/source-serif-4/wght-italic.css";

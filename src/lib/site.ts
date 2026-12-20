@@ -2,10 +2,10 @@ export const SITE_URL = "https://uvie-project.github.io";
 
 // Used only when the GitHub Releases API is unreachable at build time.
 export const FALLBACK_VERSIONS = {
-  mac: "3.0.2",
-  win: "1.4.2",
-  linux: "1.3.2",
-  engine: "3.1.5",
+  mac: "3.1.6",
+  win: "1.4.6",
+  linux: "1.3.6",
+  engine: "3.1.10",
 } as const;
 
 export const LINKS = {

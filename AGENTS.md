@@ -7,7 +7,7 @@ Landing page for the UVie project (https://uvie-project.github.io).
 - **Next.js 16** (App Router, Turbopack) + TypeScript
 - **Tailwind CSS v4** (CSS-first config in `src/app/globals.css`)
 - **shadcn/ui** (radix base) — components in `src/components/ui/`
-- **motion** (`motion/react`) — SSR-safe scroll reveals
+- **Fontsource** - local Be Vietnam Pro and Source Serif 4, including Vietnamese glyphs
 - **lucide-react** — icons (note: no brand icons; GitHub logo is a local SVG in `src/components/github-icon.tsx`)
 
 ## Commands
@@ -28,8 +28,8 @@ npx serve out      # Serve the production export locally
   - Dictionaries: `src/lib/i18n.ts` (`getDict(locale)`); `en: typeof vi`
   keeps the two languages structurally in sync at compile time.
 - **SEO**: all text is rendered in server components; client components
-  (`motion.tsx` wrappers, typing demo) only animate around server-passed
-  children, so the exported HTML contains everything. hreflang +
+  (typing demo, tone picker, copy controls) start with SSR-safe
+  content in the exported HTML. hreflang +
   canonical + OG tags via `siteMetadata()` in `src/lib/site-shell.tsx`.
 - **Static export**: `next.config.ts` sets `output: "export"`,
   `trailingSlash: true`, `images.unoptimized`. `NEXT_PUBLIC_BASE_PATH`
@@ -54,17 +54,13 @@ npx serve out      # Serve the production export locally
   manually for an immediate refresh after a release.
 - Internal links go through `href()` from `src/lib/site.ts` so a
   sub-path deployment keeps working.
-- Animations must respect `prefers-reduced-motion` (the `Reveal`
-  wrappers already do via `useReducedMotion`; CSS keyframes are killed
-  by a media query in `globals.css`).
+- Automatic animations must respect `prefers-reduced-motion`. The
+  typewriter replay starts only on explicit request.
 
 ## Page structure
 
-One file per section in `src/components/landing/`: `hero`, `marquee`,
-`stats`, `platforms` (cards + `id="windows"` showcase + `id="linux"`
-install block), `features` (bento), `architecture`, `performance`,
-`download`, plus shared `section-heading`. Client-only animation
-helpers (`Reveal` variants, `SpotlightCard`, `CountUp`, `Tilt`,
-`CopyButton`, `BenchBar`, `BeamPath`, `ScrollProgress`, `MobileMenu`)
-live in `src/components/motion.tsx`; all text still renders from
-server components so it lands in the exported HTML.
+Both locales render `src/components/landing/index.tsx`. Sections include
+the illustrated `hero`, release-driven `download` strip, `features` with
+interactive `tones`, `platforms` with native install disclosures, and
+`architecture` with a performance table. Retain legacy section IDs.
+Run `npm run test:e2e` after a build with `NEXT_PUBLIC_BASE_PATH=/uvie-web`.

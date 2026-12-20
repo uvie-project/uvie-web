@@ -1,132 +1,73 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { MobileMenu, ScrollProgress } from "@/components/motion";
+import { GithubIcon } from "@/components/github-icon";
 import type { Dictionary } from "@/lib/i18n";
-import { href, LINKS } from "@/lib/site";
+import { LINKS } from "@/lib/site";
 
 type HeaderProps = {
-  dict: Dictionary;
+  nav: Dictionary["nav"];
   langSwitchHref: string;
   langSwitchTo: string;
 };
 
-export function SiteHeader({ dict, langSwitchHref, langSwitchTo }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
+export function SiteHeader({ nav, langSwitchHref, langSwitchTo }: HeaderProps) {
   const [open, setOpen] = useState(false);
-
+  const trigger = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const lang = langSwitchHref.endsWith("/en/") ? "en" : "vi";
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const navItems = [
-    { label: dict.nav.platforms, href: href("/#platforms") },
-    { label: dict.nav.features, href: href("/#features") },
-    { label: dict.nav.performance, href: href("/#performance") },
-  ];
-
+    if (!open) return;
+    // WebKit leaves focus on the page when a button is clicked.
+    trigger.current?.focus({ preventScroll: true });
+    const compact = window.matchMedia("(max-width: 58rem)");
+    const close = () => setOpen(false);
+    function outside(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) close();
+    }
+    compact.addEventListener("change", close);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      compact.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled
-          ? "border-border bg-background/80 backdrop-blur-md"
-          : "border-transparent bg-transparent"
-      }`}
+    <header className="masthead" id="top" ref={header}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a
-          href={href("/")}
-          className="flex items-center gap-2.5 font-heading text-xl font-extrabold tracking-tight"
-        >
-          <Logo />
-          <span>
-            uvie<span className="text-primary">.</span>
-          </span>
-        </a>
-
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1.5">
-          <a
-            href={langSwitchHref}
-            lang={langSwitchHref === href("/en/") ? "en" : "vi"}
-            className="rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground ring-1 ring-border transition-colors duration-200 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-            aria-label={`Switch to ${langSwitchTo}`}
-          >
-            {langSwitchTo}
+      <div className="frame masthead-line">
+        <a href="#top" className="wordmark" onClick={() => setOpen(false)}><Logo size={38} />UVie</a>
+        <div className="nav-tools">
+          <a className="nav-action" href={langSwitchHref} lang={lang} hrefLang={lang}>
+            {lang.toUpperCase()}<span className="sr-only">: {langSwitchTo}</span>
           </a>
-          <ThemeToggle />
-          <a
-            href={LINKS.githubOrg}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:inline-flex"
-          >
-            {dict.nav.github}
-          </a>
-          <a
-            href={href("/#download")}
-            className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring active:translate-y-px"
-          >
-            {dict.nav.download}
-          </a>
-          <button
-            type="button"
-            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring md:hidden"
-            aria-expanded={open}
-            aria-label="Menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          <ThemeToggle label={nav.theme} />
+          <a className="repo-link" href={LINKS.githubOrg}><GithubIcon />GitHub</a>
+          <button type="button" ref={trigger} className="nav-action menu-trigger"
+            aria-label="Menu" aria-expanded={open} aria-controls="sections" onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
           </button>
         </div>
+        <nav id="sections" data-open={open} onClick={() => setOpen(false)}>
+          <a href="#features">{nav.features}</a>
+          <a href="#platforms">{nav.platforms}</a>
+          <a href="#architecture">{nav.performance}</a>
+          <a href="#download">{nav.download}</a>
+          <a className="mobile-repo" href={LINKS.githubOrg}>GitHub</a>
+        </nav>
       </div>
-
-      <MobileMenu open={open}>
-        {navItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            onClick={() => setOpen(false)}
-            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
-          >
-            {item.label}
-          </a>
-        ))}
-        <a
-          href={href("/#download")}
-          onClick={() => setOpen(false)}
-          className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
-        >
-          {dict.nav.download}
-        </a>
-        <a
-          href={LINKS.githubOrg}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
-        >
-          {dict.nav.github}
-        </a>
-      </MobileMenu>
-
-      <ScrollProgress className="absolute inset-x-0 bottom-0" />
     </header>
   );
 }

@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Lint
+        run: npm run lint
       - name: Build
         run: npm run build
         env:
@@ -35,6 +37,10 @@ jobs:
           # Project page: https://uvie-project.github.io/uvie-web/
           # Change to "" when serving from the org site repo (uvie-project.github.io).
           NEXT_PUBLIC_BASE_PATH: "/uvie-web"
+      - name: Test the static site at its Pages path
+        run: |
+          npx playwright install --with-deps chromium --only-shell
+          npm run test:e2e
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

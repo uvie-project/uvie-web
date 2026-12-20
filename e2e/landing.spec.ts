@@ -1,0 +1,133 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+for (const lang of ["vi", "en"]) {
+  const path = lang === "vi" ? "./" : "en/";
+  test(`${lang} accessible headings, controls and contrast`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: lang === "vi" ? "light" : "dark", reducedMotion: "reduce" });
+    await page.goto(path);
+    for (const summary of await page.locator("summary").all()) await summary.click();
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
+  });
+  for (const width of [320, 390, 768, 920, 1024, 1440]) {
+    test(`${lang} layout, resources and downloads at ${width}px`, async ({ page }, info) => {
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("response", (r) => { if (r.status() >= 400) errors.push(r.url()); });
+      page.on("requestfailed", (r) => errors.push(r.url()));
+      await page.setViewportSize({ width, height: width > 768 ? 900 : 820 });
+      await page.emulateMedia({ colorScheme: lang === "vi" ? "light" : "dark", reducedMotion: "reduce" });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator("h1")).toBeVisible();
+      await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href",
+        `https://uvie-project.github.io/uvie-web/${lang === "en" ? "en/" : ""}`);
+      await expect(page.locator(".dark")).toHaveCount(lang === "vi" ? 0 : 1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      expect(await page.locator('a[href^="#"]').evaluateAll(links =>
+        links.map(a => a.getAttribute("href")!.slice(1)).filter(id => !document.getElementById(id)))).toEqual([]);
+      for (const [i, repo] of ["mac", "win", "linux"].entries()) {
+        const link = page.locator("#download a").nth(i);
+        const version = await link.locator("code").innerText();
+        expect(version).toMatch(/^v\d+\.\d+\.\d+$/);
+        const name = [`UVieMac-${version.slice(1)}-universal.dmg`, `uvie-win-${version.slice(1)}-x64-setup.exe`,
+          "uvie-for-linux-x86_64.tar.gz"][i];
+        await expect(link).toHaveAttribute("href", `https://github.com/uvie-project/uvie-${repo}/releases/download/${version}/${name}`);
+      }
+      if (width === 390 || width === 1440) {
+        await page.screenshot({ path: info.outputPath("layout.png"), fullPage: true });
+      }
+      for (const id of ["macos", "windows", "linux"]) {
+        await page.locator(`#${id} summary`).click();
+        await expect(page.locator(`#${id} .guide`)).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      }
+      await expect(page.locator("#windows img")).toHaveJSProperty("naturalWidth", 765);
+      await expect(page.locator('#windows a[href$=".zip"]')).toHaveCount(1);
+      await expect(page.locator("#linux pre")).toHaveCount(2);
+      expect(errors).toEqual([]);
+    });
+  }
+  test(`${lang} mobile menu, navigation, theme and language`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 760 });
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await page.goto(path);
+    const menu = page.getByRole("button", { name: "Menu" });
+    await menu.click();
+    await expect(page.locator("nav")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await expect(page.locator("nav")).toBeHidden();
+    await menu.click();
+    await page.locator(".greeting").click();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await menu.click();
+    await page.setViewportSize({ width: 1050, height: 760 });
+    await expect(menu).toBeHidden();
+    await expect(page.locator("nav")).toHaveAttribute("data-open", "false");
+    await page.setViewportSize({ width: 360, height: 760 });
+    await expect(page.locator("nav")).toBeHidden();
+    await menu.click();
+    await page.locator("nav [href='#features']").click();
+    await expect(page).toHaveURL(/#features$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator("nav")).toBeHidden();
+    await page.locator(".nav-tools button:not(.menu-trigger)").click();
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.locator("a[hreflang]").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", lang === "vi" ? "en" : "vi");
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+}
+
+test("tones, replay, and denied clipboard", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  await page.goto("./");
+  await page.locator("figcaption button").click();
+  await expect(page.locator(".machine text").first()).not.toHaveText("Xin chào!");
+  await expect(page.locator(".machine text").first()).toHaveText("Xin chào!");
+  for (const method of ["VNI", "Telex", "Simple Telex"]) {
+    await page.getByRole("button", { name: method, exact: true }).click();
+    const codes = method === "VNI" ? "012345" : "0sfrxj";
+    for (const [i, word] of ["ma", "má", "mà", "mả", "mã", "mạ"].entries()) {
+      await page.locator(".tone-options button").nth(i).click();
+      await expect(page.locator(".specimen span")).toHaveText("ma" + (i ? codes[i] : ""));
+      await expect(page.locator(".specimen em")).toHaveText(word);
+    }
+  }
+  await page.locator("#linux summary").click();
+  const copy = page.locator(".commands button").first();
+  await copy.click();
+  await expect(copy).toContainText("Chọn và sao chép");
+  await expect(page.locator("pre").first()).toContainText("signed-by=");
+});
+
+test("direct links open the right instructions and copy plain commands", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text: string) => { document.body.dataset.copied = text; } },
+    });
+  });
+  await page.goto("en/#linux");
+  await expect(page.locator("#linux .guide")).toBeVisible();
+  await page.locator("#linux button").last().click();
+  await expect(page.locator("body")).toHaveAttribute("data-copied",
+    "tar -xzf uvie-for-linux-x86_64.tar.gz\ncd uvie-for-linux-x86_64 && ./install.sh");
+  await page.goto("en/#windows");
+  await expect(page.locator("#windows .guide")).toBeVisible();
+});
+
+test("static export remains useful without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("http://127.0.0.1:4817/uvie-web/en/");
+  await expect(page.locator("#download a")).toHaveCount(3);
+  await page.locator("#linux summary").click();
+  await expect(page.locator("#linux pre").first()).toBeVisible();
+  await page.close();
+});

@@ -65,9 +65,11 @@ async function fetchRepo(repo: RepoKey): Promise<Releases[RepoKey]> {
     if (process.env.GITHUB_TOKEN) {
       headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     }
+    // Static export fetches once at build time. A persistent force-cache
+    // otherwise keeps pointing at the previous release on incremental builds.
     const res = await fetch(
       `${API_BASE}/repos/uvie-project/${REPOS[repo]}/releases/latest`,
-      { headers, cache: "force-cache" },
+      { headers, signal: AbortSignal.timeout(8000) },
     );
     if (!res.ok) return fallbackFor(repo, `HTTP ${res.status}`);
     json = await res.json();

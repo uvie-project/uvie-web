@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, Nunito } from "next/font/google";
+import "@/lib/fonts";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { href, SITE_URL } from "@/lib/site";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "vietnamese"],
-});
-
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "600", "700", "800"],
-});
 
 export function SiteHtml({
   locale,
@@ -28,7 +17,7 @@ export function SiteHtml({
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${nunito.variable} h-full antialiased`}
+      className="h-full antialiased"
       suppressHydrationWarning
     >
       <script
@@ -37,12 +26,13 @@ export function SiteHtml({
         }}
       />
       <body className="flex min-h-full flex-col">
+        <a className="skip" href="#content">{dict.nav.skip}</a>
         <SiteHeader
-          dict={dict}
+          nav={dict.nav}
           langSwitchHref={locale === "vi" ? href("/en/") : href("/")}
           langSwitchTo={dict.langSwitchTo}
         />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1" id="content">{children}</main>
         <SiteFooter dict={dict} />
       </body>
     </html>
@@ -50,7 +40,7 @@ export function SiteHtml({
 }
 
 export function siteMetadata(locale: Locale, dict: Dictionary): Metadata {
-  const siteUrl = `${SITE_URL}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`;
+  const siteUrl = `${SITE_URL}${href(locale === "vi" ? "/" : "/en/")}`;
   return {
     metadataBase: new URL(SITE_URL),
     title: dict.meta.title,

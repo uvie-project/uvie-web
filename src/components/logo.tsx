@@ -5,7 +5,7 @@ export function Logo({ size = 28 }: { size?: number }) {
   return (
     <Image
       src={href("/icon.png")}
-      alt="UVie logo"
+      alt=""
       width={size}
       height={size}
       className="rounded-[22%] shadow-sm"
