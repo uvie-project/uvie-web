@@ -1,10 +1,10 @@
 # uvie-web
 
-Landing page for the [UVie project](https://github.com/uvie-project) —
-a fast, lightweight, open-source Vietnamese input method.
+Source for [uvie.pxtlabs.dev](https://uvie.pxtlabs.dev/), the download site
+and engineering notes for the [UVie project](https://github.com/uvie-project).
 
-- **uvie-rs** — the Rust input engine (Telex / VNI, `no_std`, zero deps)
-- **uvie-mac** — the macOS menu bar app
+- **uvie-rs** - the `uvie` engine and `uvie-host` event handling
+- **uvie-mac** - the macOS menu bar app
 - **uvie-win** - the Windows app (Rust + Slint)
 - **uvie-linux** - the Linux daemon, settings UI, IBus and Fcitx5 integrations
 
@@ -12,7 +12,12 @@ a fast, lightweight, open-source Vietnamese input method.
 
 Next.js 16 (static export) · Tailwind CSS v4 · Fontsource ·
 TypeScript. Vietnamese is the primary language; English is available at
-[`/en`](https://uvie-project.github.io/uvie-web/en/).
+[`/en/`](https://uvie.pxtlabs.dev/en/).
+
+The [engine walkthrough](https://uvie.pxtlabs.dev/en/#architecture) shows a
+recorded Telex session from `uvie-rs` v3.1.10, not a browser port of the IME.
+When changing the example, compare both the edit and the dispatch plan with
+the [architecture trace](https://github.com/uvie-project/uvie-rs/blob/master/src/ARCHITECT.md).
 
 ## Development
 
@@ -32,12 +37,12 @@ npx serve out    # preview locally
 
 ```bash
 npm run lint
-NEXT_PUBLIC_BASE_PATH=/uvie-web npm run build
+npm run build
 npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-The tests serve only the production export at the Pages prefix. They cover both
+The tests serve the production export at the domain root. They cover both
 locales, six viewport widths, keyboard navigation, the tone examples, download
 URLs, installation guides, disabled JavaScript and automated accessibility
 checks. Use `PW_CHANNEL=chrome npm run test:e2e` for installed Chrome or
@@ -46,13 +51,14 @@ for WebKit. These tests do not select or install a system input method.
 
 ## Deployment
 
-Deployed to **GitHub Pages** at https://uvie-project.github.io/uvie-web/
+Deployed to **GitHub Pages** at https://uvie.pxtlabs.dev/
 via `.github/workflows/deploy.yml` (push to `main`). Repo settings must
 have Pages → Build and deployment → Source: **GitHub Actions**.
 
-The build sets `NEXT_PUBLIC_BASE_PATH=/uvie-web` (project-page sub-path).
-When moving to the org site repo (`uvie-project.github.io` root), change
-it to `""` in the workflow.
+The Pages custom domain points to `uvie-project.github.io` via a DNS-only
+CNAME. Leave `NEXT_PUBLIC_BASE_PATH` unset for production. For a subpath
+preview, set it to the same prefix for both the build and Playwright.
+The Linux APT repository and macOS update feed retain their own URLs.
 
 ## License
 

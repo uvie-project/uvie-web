@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:4817/uvie-web/";
+const prefix = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
+const baseURL = `http://127.0.0.1:4817${prefix}/`;
 export default defineConfig({
   testDir: "./e2e",
   workers: 2,

@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
-// Set NEXT_PUBLIC_BASE_PATH when deploying under a sub-path
-// (e.g. "/uvie-web" for a project page). Empty for the org site
-// https://uvie-project.github.io
+// Production uses the domain root. Keep subpath builds available for previews.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
 
 const nextConfig: NextConfig = {

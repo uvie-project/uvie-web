@@ -1,6 +1,6 @@
 # AGENTS.md — uvie-web
 
-Landing page for the UVie project (https://uvie-project.github.io).
+Landing page for the UVie project (https://uvie.pxtlabs.dev/).
 
 ## Stack
 
@@ -33,14 +33,13 @@ npx serve out      # Serve the production export locally
   canonical + OG tags via `siteMetadata()` in `src/lib/site-shell.tsx`.
 - **Static export**: `next.config.ts` sets `output: "export"`,
   `trailingSlash: true`, `images.unoptimized`. `NEXT_PUBLIC_BASE_PATH`
-  env var sets basePath/assetPrefix — `/uvie-web` for the current
-  project page, `""` for the org site root.
+  sets basePath/assetPrefix for subpath previews only. Leave it unset in production.
 - **Theme**: light/dark via `.dark` class; inline script in the layout
   applies `localStorage["uvie-theme"]` (or OS preference) before paint.
 - **Logo**: `public/icon.png` copied from `uvie-mac/AppIcon.iconset/`.
 - **Deployment**: `.github/workflows/deploy.yml` builds and publishes
-  to GitHub Pages at `https://uvie-project.github.io/uvie-web/`
-  (project page, basePath `/uvie-web`). Requires Pages → Source:
+  to GitHub Pages at `https://uvie.pxtlabs.dev/`
+  (custom domain, no base path). Requires Pages → Source:
   GitHub Actions in repo settings.
 
 ## Conventions
@@ -62,5 +61,5 @@ npx serve out      # Serve the production export locally
 Both locales render `src/components/landing/index.tsx`. Sections include
 the illustrated `hero`, release-driven `download` strip, `features` with
 interactive `tones`, `platforms` with native install disclosures, and
-`architecture` with a performance table. Retain legacy section IDs.
-Run `npm run test:e2e` after a build with `NEXT_PUBLIC_BASE_PATH=/uvie-web`.
+`architecture` with a recorded keystroke trace and a separate benchmark
+table. Retain legacy section IDs. Run `npm run test:e2e` after `npm run build`.

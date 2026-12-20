@@ -1,4 +1,4 @@
-export const SITE_URL = "https://uvie-project.github.io";
+export const SITE_URL = "https://uvie.pxtlabs.dev";
 
 // Used only when the GitHub Releases API is unreachable at build time.
 export const FALLBACK_VERSIONS = {

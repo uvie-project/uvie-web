@@ -63,7 +63,7 @@ export function SiteHeader({ nav, langSwitchHref, langSwitchTo }: HeaderProps) {
         <nav id="sections" data-open={open} onClick={() => setOpen(false)}>
           <a href="#features">{nav.features}</a>
           <a href="#platforms">{nav.platforms}</a>
-          <a href="#architecture">{nav.performance}</a>
+          <a href="#architecture">{nav.architecture}</a>
           <a href="#download">{nav.download}</a>
           <a className="mobile-repo" href={LINKS.githubOrg}>GitHub</a>
         </nav>
